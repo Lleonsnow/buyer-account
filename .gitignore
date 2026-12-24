@@ -1,0 +1,7 @@
+PLAN.md
+submission.md
+materials/brief.md
+node_modules
+dist
+.env*
+screenshots/
