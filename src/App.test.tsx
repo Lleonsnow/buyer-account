@@ -68,9 +68,22 @@ describe('экран заявки', () => {
     expect(screen.queryByText('От вас сейчас ничего не нужно.') !== null).toBe(!needsAction);
   });
 
+  it.each<[Status, string]>([
+    ['received', 'Оплата: счёт ещё не выставлен'],
+    ['matching', 'Оплата: счёт не оплачен'],
+    ['decision', 'Оплата: счёт не оплачен'],
+    ['agreed', 'Оплата: ожидается'],
+    ['assembling', 'Оплата: получена'],
+  ])('в статусе %s пишет «%s»', (status, payment) => {
+    openPage(status);
+    expect(text(document.querySelector('.payment'))).toBe(payment);
+    expect(screen.queryByText(/Платить сейчас не обязательно/) !== null).toBe(payment.includes('не оплачен'));
+  });
+
   it('просит сверить класс жёсткости до оплаты, но не после неё', () => {
     openPage('agreed');
-    expect(text(getRow(8))).toContain('до оплаты');
+    expect(text(getRow(8))).toContain('Проверьте до оплаты, подходит ли он вам');
+    expect(text(document.body)).not.toMatch(/менеджер/i);
     cleanup();
     openPage('assembling');
     expect(text(getRow(8))).toContain('предложен SN4');

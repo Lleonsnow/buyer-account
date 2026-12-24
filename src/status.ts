@@ -9,7 +9,7 @@ export const STATUSES = [
 ] as const;
 
 export type Status = (typeof STATUSES)[number];
-export type PaymentStatus = 'not_issued' | 'awaiting' | 'paid';
+export type PaymentStatus = 'not_issued' | 'unpaid' | 'awaiting' | 'paid';
 
 export const DEFAULT_STATUS: Status = 'matching';
 
@@ -25,6 +25,7 @@ export const STATUS_TITLES: Record<Status, string> = {
 
 export const PAYMENT_TITLES: Record<PaymentStatus, string> = {
   not_issued: 'Счёт ещё не выставлен',
+  unpaid: 'Счёт не оплачен',
   awaiting: 'Ожидается',
   paid: 'Получена',
 };
@@ -35,10 +36,11 @@ export interface OrderState {
 }
 
 // Единственная допустимая оплата для каждого статуса: собрать неоплаченный заказ нельзя.
+// До согласования счёт просто не оплачен (unpaid), оплату ждём только после него (awaiting).
 export const PAYMENT_BY_STATUS: Record<Status, PaymentStatus> = {
   received: 'not_issued',
-  matching: 'awaiting',
-  decision: 'awaiting',
+  matching: 'unpaid',
+  decision: 'unpaid',
   agreed: 'awaiting',
   assembling: 'paid',
   shipped: 'paid',

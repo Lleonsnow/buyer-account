@@ -56,7 +56,7 @@ function ItemRow({ item, status }: { item: ItemView; status: Status }) {
             {note && (
               <span className="item__note">
                 {note}
-                {getState(status).payment === 'awaiting' && ' Если нужен другой, сообщите менеджеру до оплаты.'}
+                {getState(status).payment !== 'paid' && ' Проверьте до оплаты, подходит ли он вам.'}
               </span>
             )}
           </>

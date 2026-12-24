@@ -63,7 +63,12 @@ describe('суммы и позиции', () => {
 describe('статусы и переходы', () => {
   it('исходный статус оплаты совпадает с данными заявки', () => {
     expect(order.paymentStatus).toBe('unpaid');
-    expect(getState('matching').payment).toBe('awaiting');
+    expect(getState('matching').payment).toBe('unpaid');
+  });
+
+  it('оплату ждём только после согласования', () => {
+    expect(STATUSES.filter((status) => getState(status).payment === 'awaiting')).toEqual(['agreed']);
+    expect(STATUSES.filter((status) => getState(status).payment === 'unpaid')).toEqual(['matching', 'decision']);
   });
 
   it('сборка начинается только после оплаты', () => {
