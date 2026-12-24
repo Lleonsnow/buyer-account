@@ -115,6 +115,13 @@ describe('действия', () => {
     expect(window.location.search).toBe('?status=completed');
   });
 
+  it('номера есть только у этапов шкалы, в списке состояний их нет', () => {
+    openPage('decision');
+    const options = screen.getAllByRole('option').map((option) => option.textContent);
+    expect(options).toEqual(STATUSES.map((status) => STATUS_TITLES[status]));
+    expect(text(document.querySelector('[aria-current="step"]'))).toBe('2ПодборЖдём вас');
+  });
+
   it('список состояний и переход по истории меняют экран', async () => {
     openPage('matching');
     await userEvent.selectOptions(screen.getByRole('combobox'), 'shipped');

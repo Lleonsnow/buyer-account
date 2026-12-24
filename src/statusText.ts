@@ -26,7 +26,7 @@ export function getStatusText(status: Status, view: OrderView): StatusText {
       };
     case 'decision':
       return {
-        now: `Не нашли товар для позиции ${missing}. Остальные ${view.pricedCount} готовы.`,
+        now: `Не нашли товар для позиции ${missing}. Остальные ${view.pricedCount}\u00a0готовы.`,
         next: 'Уберёте позицию\u00a0— согласуем заявку без неё, сумма останется прежней. Продолжите поиск\u00a0— вернёмся к подбору.',
         action: `Решите, что делать с позицией ${view.unmatched.map((item) => item.id).join(', ')}`,
       };

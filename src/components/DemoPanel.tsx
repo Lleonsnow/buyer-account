@@ -14,9 +14,9 @@ export function DemoPanel({ status, onChange }: Props) {
         <label className="demo__field">
           <span>Демо: состояние заявки</span>
           <select value={status} onChange={(e) => onChange(e.target.value as Status)}>
-            {STATUSES.map((value, index) => (
+            {STATUSES.map((value) => (
               <option key={value} value={value}>
-                {index + 1}. {STATUS_TITLES[value]}
+                {STATUS_TITLES[value]}
               </option>
             ))}
           </select>
