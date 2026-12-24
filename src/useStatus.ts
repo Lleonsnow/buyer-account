@@ -1,10 +1,22 @@
 import { useSyncExternalStore } from 'react';
+import { flushSync } from 'react-dom';
 import { parseStatus, type Status } from './status';
 
 const PARAM = 'status';
 const CHANGE_EVENT = 'statuschange';
 
-function subscribe(onChange: () => void) {
+function animate(update: () => void) {
+  if (typeof document.startViewTransition !== 'function') {
+    update();
+    return;
+  }
+  const transition = document.startViewTransition(() => flushSync(update));
+  // Быстрая повторная смена статуса прерывает анимацию, это не ошибка.
+  transition.ready.catch(() => undefined);
+}
+
+function subscribe(onStoreChange: () => void) {
+  const onChange = () => animate(onStoreChange);
   window.addEventListener('popstate', onChange);
   window.addEventListener(CHANGE_EVENT, onChange);
   return () => {

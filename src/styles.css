@@ -46,6 +46,10 @@ h2 {
   font-weight: 600;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 button,
 select {
   font: inherit;
@@ -88,6 +92,12 @@ select {
   border-radius: 4px;
   color: #fff;
   background: var(--ink);
+}
+
+.demo__field,
+.demo select,
+.demo__next {
+  width: 100%;
 }
 
 .demo__next {
@@ -139,6 +149,24 @@ select {
   border-top: 0;
 }
 
+.status {
+  display: flex;
+  flex-direction: column;
+  view-transition-name: status;
+}
+
+.invoice {
+  view-transition-name: invoice;
+}
+
+.items {
+  view-transition-name: items;
+}
+
+.payer {
+  view-transition-name: payer;
+}
+
 .status h2 {
   font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
 }
@@ -173,6 +201,10 @@ select {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.75rem;
+}
+
+.todo__buttons .button {
+  flex: 1 1 100%;
 }
 
 .button {
@@ -471,9 +503,33 @@ select {
     padding: 1.75rem 1.5rem;
   }
 
+  .demo__field,
+  .demo select {
+    width: auto;
+  }
+
+  .demo__next {
+    width: 18.5rem;
+  }
+
+  .todo__buttons .button {
+    flex: none;
+  }
+
+  /* Высота самого длинного состояния: при смене статуса блоки ниже остаются на месте. */
+  .status {
+    min-height: 27.25rem;
+  }
+
+  .invoice {
+    min-height: 21.75rem;
+  }
+
   .stages {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
+    margin-top: auto;
+    padding-top: 1.5rem;
   }
 
   .stage {
@@ -604,5 +660,30 @@ select {
   .items .num {
     text-align: right;
     white-space: nowrap;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.22s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .demo__next {
+    transition: background-color 0.15s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
   }
 }

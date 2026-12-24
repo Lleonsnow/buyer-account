@@ -18,7 +18,8 @@ export function StatusSection({ status, view, onChange }: Props) {
 
   function handleAction(next: Status) {
     onChange(next);
-    headingRef.current?.focus();
+    headingRef.current?.focus({ preventScroll: true });
+    headingRef.current?.scrollIntoView({ block: 'nearest' });
   }
 
   return (

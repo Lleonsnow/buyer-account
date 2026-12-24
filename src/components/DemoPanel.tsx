@@ -1,4 +1,4 @@
-import { DEFAULT_STATUS, STATUSES, STATUS_TITLES, transitionsFrom, type Status } from '../status';
+import { DEFAULT_STATUS, STATUSES, STATUS_TITLES, TRANSITIONS, type Status } from '../status';
 
 interface Props {
   status: Status;
@@ -6,8 +6,7 @@ interface Props {
 }
 
 export function DemoPanel({ status, onChange }: Props) {
-  const [event] = transitionsFrom(status, 'company');
-  const waitsForBuyer = transitionsFrom(status, 'buyer').length > 0;
+  const next = TRANSITIONS.find((transition) => transition.from === status);
 
   return (
     <aside className="demo" aria-label="Управление демонстрацией">
@@ -22,13 +21,9 @@ export function DemoPanel({ status, onChange }: Props) {
             ))}
           </select>
         </label>
-        {waitsForBuyer ? (
-          <p className="demo__hint">Дальше решает покупатель: кнопки в блоке статуса</p>
-        ) : (
-          <button type="button" className="demo__next" onClick={() => onChange(event?.to ?? DEFAULT_STATUS)}>
-            {event ? `Дальше: ${event.label.toLowerCase()}` : 'Вернуться к исходному состоянию'}
-          </button>
-        )}
+        <button type="button" className="demo__next" onClick={() => onChange(next?.to ?? DEFAULT_STATUS)}>
+          {next ? `Дальше: ${next.label.toLowerCase()}` : 'Вернуться к исходному состоянию'}
+        </button>
       </div>
     </aside>
   );
