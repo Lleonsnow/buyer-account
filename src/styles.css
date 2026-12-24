@@ -135,12 +135,14 @@ select {
 
 .sheet {
   display: grid;
+  overflow: clip;
   background: var(--sheet);
   border-radius: 6px;
 }
 
 .sheet > section {
   min-width: 0;
+  background: var(--sheet);
   padding: 1.25rem 1rem;
   border-top: 1px solid var(--line);
 }
@@ -152,19 +154,6 @@ select {
 .status {
   display: flex;
   flex-direction: column;
-  view-transition-name: status;
-}
-
-.invoice {
-  view-transition-name: invoice;
-}
-
-.items {
-  view-transition-name: items;
-}
-
-.payer {
-  view-transition-name: payer;
 }
 
 .status h2 {
@@ -663,27 +652,13 @@ select {
   }
 }
 
-::view-transition {
-  pointer-events: none;
-}
-
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) {
-  animation-duration: 0.22s;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .button,
-  .demo__next {
-    transition: background-color 0.15s;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none;
+  .demo__next,
+  .stage::before,
+  .stage__joint {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
   }
 }

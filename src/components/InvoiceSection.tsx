@@ -42,7 +42,7 @@ export function InvoiceSection({ state, view }: Props) {
       <a className="button invoice__download" href={invoiceUrl} download={order.invoice.filename}>
         Скачать счёт (PDF)
       </a>
-      <p className="invoice__note">
+      <p className="invoice__note" data-fade>
         {isPartial
           ? `Счёт ${order.invoice.number} только на ${countPositions(view.pricedCount)}. Платить сейчас не обязательно: можно дождаться конца подбора.`
           : `Счёт ${order.invoice.number} выставлен во время подбора: состав и сумма верны, но в примечаниях остались прежние статусы позиции 10 и оплаты.`}
@@ -54,7 +54,7 @@ export function InvoiceSection({ state, view }: Props) {
 
 function PaymentStatusRow({ state }: { state: OrderState }) {
   return (
-    <p className={`payment payment--${state.payment}`}>
+    <p className={`payment payment--${state.payment}`} data-fade>
       Оплата: <strong>{PAYMENT_TITLES[state.payment].toLowerCase()}</strong>
     </p>
   );

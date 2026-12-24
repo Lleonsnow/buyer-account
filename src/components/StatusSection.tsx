@@ -24,7 +24,7 @@ export function StatusSection({ status, view, onChange }: Props) {
 
   return (
     <section className="status" aria-labelledby="status-title">
-      <div aria-live="polite">
+      <div aria-live="polite" data-fade>
         <h2 id="status-title" ref={headingRef} tabIndex={-1}>
           {STATUS_TITLES[status]}
         </h2>

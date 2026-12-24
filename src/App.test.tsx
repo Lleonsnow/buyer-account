@@ -107,6 +107,14 @@ describe('действия', () => {
     expect(statusTitle()).toBe('Подбираем товары');
   });
 
+  it('быстрые клики подряд не теряются', () => {
+    openPage('received');
+    const button = screen.getByRole('button', { name: /^Дальше:/ });
+    for (let step = 0; step < 6; step += 1) act(() => button.click());
+    expect(statusTitle()).toBe('Заявка завершена');
+    expect(window.location.search).toBe('?status=completed');
+  });
+
   it('список состояний и переход по истории меняют экран', async () => {
     openPage('matching');
     await userEvent.selectOptions(screen.getByRole('combobox'), 'shipped');
