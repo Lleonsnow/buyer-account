@@ -21,13 +21,13 @@ export function getStatusText(status: Status, view: OrderView): StatusText {
     case 'matching':
       return {
         now: `Подобрали ${view.pricedCount} из ${view.activeCount} позиций. Ищем товар для позиции ${missing}.`,
-        next: 'Найдём товар — обновим сумму и счёт. Не найдём — спросим, что делать с этой позицией.',
+        next: 'Найдём товар\u00a0— обновим сумму и счёт. Не найдём\u00a0— спросим, что делать с этой позицией.',
         action: null,
       };
     case 'decision':
       return {
         now: `Не нашли товар для позиции ${missing}. Остальные ${view.pricedCount} готовы.`,
-        next: 'Уберёте позицию — согласуем заявку без неё, сумма останется прежней. Продолжите поиск — вернёмся к подбору.',
+        next: 'Уберёте позицию\u00a0— согласуем заявку без неё, сумма останется прежней. Продолжите поиск\u00a0— вернёмся к подбору.',
         action: `Решите, что делать с позицией ${view.unmatched.map((item) => item.id).join(', ')}`,
       };
     case 'agreed':
